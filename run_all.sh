@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the experiments and writes results/<experiment>.csv
+# Runs the experiments and writes <RESULTS>/<experiment>.csv (default results/)
 #
 #   ./run_all.sh                    # all experiments
 #   ./run_all.sh primes bigdata     # only these
@@ -22,22 +22,26 @@
 # run (cgroup memory.peak) afterwards, so nothing samples the benchmark process.
 #
 # Knobs (environment variables):
-#   REPEATS=5    repeats per configuration; analysis uses the median
+#   REPEATS=5        repeats per configuration; analysis uses the median
 #   MAXW=$(nproc)
+#   PYVER=3.14       Python version; both PYVER and PYVER+t (free-threaded) are used
+#   RESULTS=results  output folder
 set -euo pipefail
 cd "$(dirname "$0")"
 
 REPEATS=${REPEATS:-5}
 MAXW=${MAXW:-$(nproc)}
+PYVER=${PYVER:-3.14}
+RESULTS=${RESULTS:-results}
 EXPS=("$@")
 [ ${#EXPS[@]} -eq 0 ] && EXPS=(primes bigdata shared tiny)
 
-uv python install 3.14 3.14t >/dev/null
-PY=$(uv python find 3.14)
-PYT=$(uv python find 3.14t)
+uv python install "$PYVER" "${PYVER}t" >/dev/null
+PY=$(uv python find "$PYVER")
+PYT=$(uv python find "${PYVER}t")
 echo "GIL build:           $PY"
 echo "Free-threaded build: $PYT"
-mkdir -p results
+mkdir -p "$RESULTS"
 
 # 1, 2, 4, 8, ... up to MAXW, plus MAXW itself if it is not a power of two
 ALLW=()
@@ -60,7 +64,7 @@ run() {
 }
 
 start() {  # start <experiment> <runs per repeat>
-  OUT=results/$1.csv
+  OUT=$RESULTS/$1.csv
   N=0
   TOTAL=$(( REPEATS * $2 ))
   "$PY" -I bench.py --header > "$OUT"
@@ -183,7 +187,7 @@ exp_tiny_batched() {
 
 # Single-thread cost per kind of operation, 3 rounds per build, alternating.
 exp_slowdown() {
-  local out=results/slowdown.csv
+  local out=$RESULTS/slowdown.csv
   echo "build,kernel,median_ns_per_iter,spread_pct" > "$out"
   for r in 1 2 3; do
     "$PY"  -I slowdown.py | tail -n +2 >> "$out"
@@ -194,7 +198,7 @@ exp_slowdown() {
 
 # Sampled PSS vs kernel memory.peak: why memwatch.py does not sample.
 exp_memcheck() {
-  local out=results/mem_validation.txt
+  local out=$RESULTS/mem_validation.txt
   : > "$out"
   check() {
     local label=$1; shift
@@ -227,27 +231,27 @@ exp_bigdata_repeat() {
 
 # The scan loop one operation at a time, on both builds.
 exp_scancost() {
-  local out=results/scancost.csv
+  local out=$RESULTS/scancost.csv
   echo "build,size_mib,kernel,median_ns_per_record,first_ns_per_record,spread_pct" > "$out"
   for r in 1 2 3; do
     "$PY"  scancost.py | tail -n +2 >> "$out"
     "$PYT" scancost.py | tail -n +2 >> "$out"
   done
-  { "$PY" scancost.py --ops; "$PYT" scancost.py --ops; } > results/scancost_ops.txt
+  { "$PY" scancost.py --ops; "$PYT" scancost.py --ops; } > "$RESULTS/scancost_ops.txt"
   echo "scancost done -> $out"
 }
 
 # Page faults per pass: why fork is slower than forkserver in the first bigdata/arg pass.
 exp_forkfaults() {
-  "$PY" forkfaults.py 3 > results/forkfaults.csv
-  echo "forkfaults done -> results/forkfaults.csv"
+  "$PY" forkfaults.py 3 > "$RESULTS/forkfaults.csv"
+  echo "forkfaults done -> $RESULTS/forkfaults.csv"
 }
 
 # The configure flags each interpreter was built with.
 exp_buildconfig() {
   local cfg='import sysconfig; print(sysconfig.get_config_var("CONFIG_ARGS"))'
-  { echo "# GIL build"; "$PY" -I -c "$cfg"; echo "# free-threaded build"; "$PYT" -I -c "$cfg"; } > results/build_config.txt
-  echo "buildconfig done -> results/build_config.txt"
+  { echo "# GIL build"; "$PY" -I -c "$cfg"; echo "# free-threaded build"; "$PYT" -I -c "$cfg"; } > "$RESULTS/build_config.txt"
+  echo "buildconfig done -> $RESULTS/build_config.txt"
 }
 
 for e in "${EXPS[@]}"; do "exp_$e"; done

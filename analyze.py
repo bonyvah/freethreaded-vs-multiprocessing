@@ -5,10 +5,12 @@ every run of the same workload/size produced the same answer and that the
 GIL stayed off on the free-threaded build.
 
     python analyze.py                  # all results/*.csv
+    python analyze.py results/aws/py3.14   # all CSVs in another results folder
     python analyze.py results/bigdata.csv
 """
 import csv
 import glob
+import os
 import statistics
 import sys
 from collections import defaultdict
@@ -31,6 +33,8 @@ def label(r):
 
 def summarise(path):
     rows = list(csv.DictReader(open(path)))
+    if rows and "workload" not in rows[0]:
+        return  # not a bench.py CSV (slowdown, scancost, forkfaults)
     if not rows:
         print(f"{path}: empty")
         return
@@ -67,7 +71,10 @@ def summarise(path):
 
 
 def main():
-    paths = sys.argv[1:] or sorted(glob.glob("results/*.csv"))
+    args = sys.argv[1:] or ["results"]
+    paths = []
+    for a in args:
+        paths += sorted(glob.glob(f"{a}/*.csv")) if os.path.isdir(a) else [a]
     for p in paths:
         summarise(p)
 

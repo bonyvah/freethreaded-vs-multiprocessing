@@ -40,6 +40,22 @@ python3 analyze.py               # median tables + sanity checks
 
 Faster test first: `MAXW=2 REPEATS=1 ./run_all.sh tiny`
 
+Other Python versions and output folders: `PYVER=3.15 RESULTS=results/py315 ./run_all.sh primes`.
+
+## Full rerun, here or on a server
+
+```bash
+./reproduce.sh laptop2       # every timed experiment, Python 3.14 and 3.15
+```
+
+Writes `results/laptop2/machine.txt` (CPU, kernel, governor, commit) and
+`results/laptop2/py<version>/` with the same files as `results/`, plus
+`summary.txt` and figures. Run it again after an interruption: finished
+experiments are skipped. Knobs: `VERSIONS`, `EXPS`, `REPEATS`, `MAXW`.
+On a laptop this takes about 45 minutes per version.
+
+For a dedicated cloud server (AWS bare metal), see [`cloud/README.md`](cloud/README.md).
+
 One run by hand:
 
 ```bash
@@ -54,7 +70,7 @@ draft (in-process memory sampler, forkserver only), kept as they were.
 method the paper rejects. It is kept to show that comparison; the paper uses no
 other number from it.
 
-`figures.py` draws the paper's figures from `results/` (`fig1_primes.png`, `fig2_bigdata.png`).
+`figures.py` draws the paper's figures from `results/` (`fig1_primes.png`, `fig2_bigdata.png`); `figures.py <folder>` draws them from another results folder into it.
 
 `slowdown.py` times single operations in one thread on each build, for the
 single-thread slowdown. `compat.py` is the library compatibility study.

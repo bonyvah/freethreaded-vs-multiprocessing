@@ -2,9 +2,16 @@
 """Paper figures from results/*.csv: fig1_primes.png and fig2_bigdata.png.
 
     uv run --no-project --python 3.14 --with matplotlib figures.py
+    uv run --no-project --python 3.14 --with matplotlib figures.py results/aws/py3.14
+
+With no argument, reads results/ and writes the figures here (the paper's figures).
+With a results folder, reads it and writes the figures into it. Worker counts come
+from the data, so a run on a machine with more cores gets wider axes.
 """
 import csv
+import os
 import statistics
+import sys
 from collections import defaultdict
 
 import matplotlib
@@ -27,9 +34,13 @@ plt.rcParams.update({
 })
 
 
+RESULTS = sys.argv[1] if len(sys.argv) > 1 else "results"
+OUTDIR = RESULTS if len(sys.argv) > 1 else "."
+
+
 def load(name):
     groups = defaultdict(list)
-    with open(f"results/{name}.csv") as f:
+    with open(os.path.join(RESULTS, f"{name}.csv")) as f:
         for r in csv.DictReader(f):
             groups[(r["build"], r["mode"], r["variant"], r["start_method"],
                     int(r["workers"]), int(r["size"]))].append(r)
@@ -59,12 +70,13 @@ def finish(fig, ax, path, ncol):
     handles, labels = ax.get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=ncol, frameon=False, labelcolor=INK2)
     fig.tight_layout(rect=(0, 0.1, 1, 1))
-    fig.savefig(path, dpi=220, facecolor=SURFACE)
+    fig.savefig(os.path.join(OUTDIR, path), dpi=220, facecolor=SURFACE)
 
 
 def fig1():
     d = load("primes")
-    workers = [1, 2, 4, 8, 16]
+    workers = sorted({k[4] for k in d if k[1] == "threads"})
+    maxw = workers[-1]
     base = d[("gil", "sequential", "-", "", 1, 3_000_000)][0]
     setups = [
         ("Threads, GIL build", ("gil", "threads", "-", ""), BLUE, "o"),
@@ -77,15 +89,15 @@ def fig1():
     for ax in (a, b):
         style(ax, workers, "Workers")
     a.plot(workers, workers, linestyle="--", color=MUTED, linewidth=1, zorder=1)
-    a.annotate("ideal", (8, 8), textcoords="offset points", xytext=(-4, 7), color=MUTED, ha="right")
+    a.annotate("ideal", (maxw / 2, maxw / 2), textcoords="offset points", xytext=(-4, 7), color=MUTED, ha="right")
     for label, key, color, marker in setups:
         rows = [d[(*key, w, 3_000_000)] for w in workers]
         line(a, workers, [base / r[0] for r in rows], label, color, marker)
         line(b, workers, [r[1] for r in rows], label, color, marker)
     a.set_title("Speedup over sequential Python (higher is better)", loc="left", fontsize=10)
     a.set_ylabel("Speedup (×)")
-    a.set_ylim(0, 16.5)
-    a.set_yticks([0, 4, 8, 12, 16])
+    a.set_ylim(0, maxw + maxw / 32)
+    a.set_yticks([maxw * i // 4 for i in range(5)])
     b.set_title("Peak memory (lower is better)", loc="left", fontsize=10)
     b.set_ylabel("Peak memory (MiB)")
     b.set_ylim(bottom=0)
@@ -95,6 +107,7 @@ def fig1():
 def fig2():
     d = load("bigdata")
     sizes = [10, 100, 500]
+    maxw = max(k[4] for k in d)
     setups = [
         ("Threads, GIL build (list)", ("gil", "threads", "list", ""), BLUE, "o", "-"),
         ("Free-threaded (list)", ("free-threaded", "threads", "list", ""), FREE, "s", "-"),
@@ -108,7 +121,7 @@ def fig2():
         style(ax, sizes, "Size of shared data (MiB)")
         ax.set_yscale("log")
     for label, key, color, marker, dash in setups:
-        rows = [d[(*key, 16, s)] for s in sizes]
+        rows = [d[(*key, maxw, s)] for s in sizes]
         line(a, sizes, [r[0] for r in rows], label, color, marker, dash)
         line(b, sizes, [r[1] for r in rows], label, color, marker, dash)
     a.set_yticks([0.01, 0.1, 1, 10])
