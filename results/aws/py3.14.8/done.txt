@@ -1,0 +1,12 @@
+buildconfig
+primes
+bigdata
+bigdata_repeat
+shared
+shared_lists
+tiny
+tiny_batched
+slowdown
+scancost
+forkfaults
+memcheck
