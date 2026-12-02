@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Paper figures from results/*.csv: fig1_primes.png and fig2_bigdata.png.
+"""Paper figures: fig1_primes.png and fig2_bigdata.png.
 
     uv run --no-project --python 3.14 --with matplotlib figures.py
-    uv run --no-project --python 3.14 --with matplotlib figures.py results/aws/py3.14
+    uv run --no-project --python 3.14 --with matplotlib figures.py results/laptop
 
-With no argument, reads results/ and writes the figures here (the paper's figures).
+With no argument, reads the paper's data (results/aws/py3.14.8) and writes the figures here.
 With a results folder, reads it and writes the figures into it. Worker counts come
 from the data, so a run on a machine with more cores gets wider axes.
 """
@@ -34,7 +34,7 @@ plt.rcParams.update({
 })
 
 
-RESULTS = sys.argv[1] if len(sys.argv) > 1 else "results"
+RESULTS = sys.argv[1] if len(sys.argv) > 1 else "results/aws/py3.14.8"
 OUTDIR = RESULTS if len(sys.argv) > 1 else "."
 
 

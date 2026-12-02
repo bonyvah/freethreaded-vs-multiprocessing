@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Summarise results/<experiment>.csv: median time, median peak memory and
+"""Summarise <results folder>/<experiment>.csv: median time, median peak memory and
 (bigdata) median per-pass times for every configuration. Also checks that
 every run of the same workload/size produced the same answer and that the
 GIL stayed off on the free-threaded build.
 
-    python analyze.py                  # all results/*.csv
-    python analyze.py results/aws/py3.14   # all CSVs in another results folder
-    python analyze.py results/bigdata.csv
+    python analyze.py                          # the paper's data, results/aws/py3.14.8
+    python analyze.py results/laptop           # any other results folder
+    python analyze.py results/laptop/bigdata.csv
 """
 import csv
 import glob
@@ -71,7 +71,7 @@ def summarise(path):
 
 
 def main():
-    args = sys.argv[1:] or ["results"]
+    args = sys.argv[1:] or ["results/aws/py3.14.8"]
     paths = []
     for a in args:
         paths += sorted(glob.glob(f"{a}/*.csv")) if os.path.isdir(a) else [a]
