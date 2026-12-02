@@ -109,7 +109,7 @@ Paths are in `results/aws/py3.14.8/` unless they start with `results/`.
 | Table 4 | `tiny_batched.csv`; pool cost and unchunked times from `tiny.csv` | `./run_all.sh tiny tiny_batched` |
 | Single-thread overhead | `slowdown.csv`, `primes.csv`, `bigdata.csv`, `scancost.csv`, `scancost_ops.txt` | `./run_all.sh slowdown scancost` |
 | Table 5 | `results/compat.jsonl`, `results/top-pypi-snapshot.json` | `python3 compat.py --work <scratch dir>` |
-| `lxml` case | `results/compat_lxml_case.txt` | `cloud/lxml_case.sh <output file>` |
+| `lxml` case | `compat_lxml_case.txt` | `cloud/lxml_case.sh <output file>` |
 | Rejecting sampled memory | `mem_validation.txt` | `./run_all.sh memcheck` |
 | Build flags | `build_config.txt` | `./run_all.sh buildconfig` |
 
