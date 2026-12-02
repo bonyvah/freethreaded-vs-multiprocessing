@@ -33,7 +33,7 @@ the laptop with `cloud/remote.sh`; the server only needs SSH.
 
    ```bash
    export SSH_KEY=~/path/to/key.pem
-   cloud/remote.sh <public-ip> push     # copies this repo, not results/
+   cloud/remote.sh <public-ip> push     # copies this repo
    cloud/remote.sh <public-ip> setup    # uv, tmux, systemd linger, CPU governor
    ```
 5. **Start.** The run continues in tmux on the server if SSH drops or the laptop

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Drive a cloud run from the laptop over SSH. The server needs only SSH access.
 #
-#   cloud/remote.sh <ip> push      copy this repo to the server (no GitHub push needed)
+#   cloud/remote.sh <ip> push      copy this repo, with its tracked results, to the server
 #   cloud/remote.sh <ip> setup     one-time server setup (cloud/setup.sh)
 #   cloud/remote.sh <ip> start     start ./reproduce.sh aws in tmux; survives SSH drops
 #   cloud/remote.sh <ip> status    last lines of the run log
@@ -22,7 +22,7 @@ DIR=freethreaded-vs-multiprocessing
 
 case $CMD in
   push)
-    rsync -az -e "ssh ${SSH_OPTS[*]}" --exclude 'results/' --exclude '.venv/' ./ "$HOST:$DIR/"
+    rsync -az -e "ssh ${SSH_OPTS[*]}" --exclude '.venv/' --exclude 'results/*.tar.gz' ./ "$HOST:$DIR/"
     ssh "${SSH_OPTS[@]}" "$HOST" "mkdir -p $DIR/results" ;;
   setup)
     ssh "${SSH_OPTS[@]}" "$HOST" "bash $DIR/cloud/setup.sh" ;;
