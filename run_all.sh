@@ -6,12 +6,12 @@
 #
 # Experiments:
 #   primes   CPU-bound, no shared data. Threads (GIL, free-threaded) vs
-#            processes under fork / spawn / forkserver.          (paper Fig. 1 + #3)
+#            processes under fork / spawn / forkserver.          (paper Section 5.1)
 #   bigdata  large shared input, 10/100/500 MiB. Processes get the data per
-#            task (arg) or once per worker (init), under each start method. (#1 + #3)
+#            task (arg) or once per worker (init), under each start method. (Section 5.2)
 #   shared   shared mutable state: global lock / sharded locks / local-then-merge
-#            on both threads and processes; Manager as reference.  (#2)
-#   tiny     many short tasks; one reused pool vs a new pool per batch. (#4)
+#            on both threads and processes; Manager as reference.  (Section 5.3)
+#   tiny     many short tasks; one reused pool vs a new pool per batch. (Section 5.4)
 #   shared_lists, tiny_batched   follow-ups for two confounds (run by name)
 #   slowdown, memcheck           single-thread cost; memory method check (run by name)
 #   bigdata_repeat, scancost     30 repeats of the headline setups; scan loop cost (run by name)

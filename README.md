@@ -7,12 +7,12 @@ Compares, on four pure-Python workloads:
 3. Processes on Python 3.14 (`ProcessPoolExecutor`) under the `fork`, `spawn`
    and `forkserver` start methods
 
-| Experiment | What it tests | Paper item |
+| Experiment | What it tests | Paper section |
 |---|---|---|
-| `primes`  | CPU-bound, independent tasks, almost no data exchanged | Fig. 1, start methods (#3) |
-| `bigdata` | 10/100/500 MiB shared read-only input; processes get it per task (`arg`) or once per worker (`init`) | #1 + #3 |
-| `shared`  | shared mutable counters: one lock, 64 sharded locks, local-then-merge; `Manager` as reference | #2 |
-| `tiny`    | many short tasks; one reused pool vs a new pool per batch, chunksize 1 vs a sensible chunksize | #4 |
+| `primes`  | CPU-bound, independent tasks, almost no data exchanged | 5.1 |
+| `bigdata` | 10/100/500 MiB shared read-only input, as a list or a tuple; processes get it per task (`arg`) or once per worker (`init`) | 5.2 |
+| `shared`  | shared mutable counters: one lock, 64 sharded locks, local-then-merge; `Manager` as reference | 5.3 |
+| `tiny`    | many short tasks; one reused pool vs a new pool per batch, chunksize 1 vs a sensible chunksize | 5.4 |
 
 Wall time includes pool creation and shutdown, so process start-up cost is
 counted. Sequential runs are a plain loop with no pool. Peak memory, in MiB, is the kernel's cgroup `memory.peak` for the benchmark and all
@@ -33,7 +33,8 @@ The paper's numbers come from `results/aws/py3.14.8/`: a full run on an AWS
 `c7i.metal-24xl` bare-metal instance (Intel Xeon Platinum 8488C, 48 cores / 96
 hardware threads, no hypervisor or other tenants), Python 3.14.8, at most 16 workers.
 `results/aws/machine.txt` describes the machine and records the commit that ran.
-`results/aws/py3.15.0/` is the same run on Python 3.15.0, not used in the paper.
+`results/aws/py3.15.0/` is the same run on Python 3.15.0; the paper quotes it only
+as a check (Sections 1, 5.2 and 7).
 
 `python3 paper_numbers.py` prints every number the paper quotes from that folder;
 `python3 paper_numbers.py <folder>` does the same for any other run.
@@ -100,7 +101,7 @@ Paths are in `results/aws/py3.14.8/` unless they start with `results/`.
 |---|---|---|
 | Table 1, Fig. 1 | `primes.csv` | `./run_all.sh primes` |
 | Table 2, Fig. 2 | `bigdata.csv` | `./run_all.sh bigdata` |
-| 30-repeat headline ratios | `bigdata_repeat.csv` | `./run_all.sh bigdata_repeat` |
+| Table 2b (30-repeat headline ratios) | `bigdata_repeat.csv` | `./run_all.sh bigdata_repeat` |
 | Fork first-pass faults | `forkfaults.csv` | `./run_all.sh forkfaults` |
 | Table 3 | `shared.csv`, `shared_lists.csv` | `./run_all.sh shared shared_lists` |
 | Table 4 | `tiny_batched.csv`; pool cost and unchunked times from `tiny.csv` | `./run_all.sh tiny tiny_batched` |
@@ -109,6 +110,7 @@ Paths are in `results/aws/py3.14.8/` unless they start with `results/`.
 | `lxml` case | `compat_lxml_case.txt` | `cloud/lxml_case.sh <output file>` |
 | Rejecting sampled memory | `mem_validation.txt` | `./run_all.sh memcheck` |
 | Build flags | `build_config.txt` | `./run_all.sh buildconfig` |
+| Python 3.15.0 check | `results/aws/py3.15.0/` | `python3 paper_numbers.py results/aws/py3.15.0` |
 
 The benchmark rows come from `./reproduce.sh aws` (see `cloud/README.md`), which
 runs the same `run_all.sh` experiments into `results/aws/`.
