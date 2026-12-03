@@ -78,9 +78,6 @@ python3.14 memwatch.py -- python3.14 -I bench.py --workload bigdata \
     --mode processes --variant init --start-method spawn --workers 16 --size 100
 ```
 
-`results.csv` / `plot.py` / `speedup.png` are the first experiment from the
-draft (in-process memory sampler, forkserver only), kept as they were.
-
 `results/laptop/v1_sampled_pss/` holds the first laptop run, measured with the
 sampled PSS method the paper rejects.
 
