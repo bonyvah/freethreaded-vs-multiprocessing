@@ -17,6 +17,10 @@ if ls /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor >/dev/null 2>&1; the
   echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor >/dev/null
 fi
 
+# perf, for the hardware-counter follow-up (run_all.sh perf); optional
+sudo apt-get install -y -qq "linux-tools-$(uname -r)" linux-tools-common >/dev/null 2>&1 \
+  || echo "perf not installed: no linux-tools package for $(uname -r)"
+
 # stop background jobs that wake up during the run
 sudo systemctl stop unattended-upgrades snapd apt-daily.timer apt-daily-upgrade.timer 2>/dev/null || true
 

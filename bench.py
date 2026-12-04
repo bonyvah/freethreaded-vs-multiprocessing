@@ -19,6 +19,8 @@ Workloads (--workload):
              list  the records in a list (the natural way)
              tuple the same records in a tuple (no per-element lock on first
                    cross-thread read in the free-threaded build)
+             list_warm  the list, after one untimed scan by a single worker
+                   thread (tests whether the first-pass cost is per element)
            The data is scanned --passes times with one pool; per-pass
            times go to pass_seconds.
   shared   shared mutable state: --size items, each hashed into one of 1024
@@ -66,7 +68,7 @@ DEFAULT_SIZE = {"primes": 3_000_000, "bigdata": 100, "shared": 2_000_000, "tiny"
 DEFAULT_TASKS = {"primes": 64, "bigdata": 64, "shared": 64, "tiny": 20_000}
 VARIANTS = {
     "primes": ["-"],
-    "bigdata": ["arg", "init", "list", "tuple"],  # arg/init: processes; list/tuple: threads
+    "bigdata": ["arg", "init", "list", "tuple", "list_warm"],  # arg/init: processes; others: threads
     "shared": ["global_lock", "sharded", "sharded_lists", "local_merge", "manager"],
     "tiny": ["reuse", "fresh"],
 }
@@ -309,6 +311,11 @@ def run_bigdata(args):
     records = make_records(args.size)  # built before the timer, same for all setups
     if args.variant == "tuple":
         records = tuple(records)
+    elif args.variant == "list_warm":
+        # one untimed scan from a single non-owner thread: afterwards every
+        # element has been referenced from another thread once
+        with ThreadPoolExecutor(1) as warm:
+            warm.submit(_scan, records, 0, len(records)).result()
     chunks = ranges(len(records), args.tasks)
     passes = []
     t0 = time.perf_counter()
@@ -436,7 +443,7 @@ def main():
     args.tasks = args.tasks if args.tasks is not None else DEFAULT_TASKS[args.workload]
     args.variant = args.variant or VARIANTS[args.workload][0]
     if args.workload == "bigdata":
-        ok = ("arg", "init") if args.mode == "processes" else ("list", "tuple")
+        ok = ("arg", "init") if args.mode == "processes" else ("list", "tuple", "list_warm")
         if args.variant == VARIANTS["bigdata"][0] and args.mode != "processes":
             args.variant = "list"
         if args.variant not in ok:

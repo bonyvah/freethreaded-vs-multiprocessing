@@ -17,6 +17,12 @@
 #   bigdata_repeat, scancost     30 repeats of the headline setups; scan loop cost (run by name)
 #   forkfaults                   page faults behind fork's slow first pass (run by name)
 #   buildconfig                  configure flags of both builds (run by name)
+#   ftprocs, shared_fork, firstpass, convcost, perf   follow-ups to a review (run by name):
+#     ftprocs      processes on the free-threaded build too (primes, bigdata 500 MiB, tiny)
+#     shared_fork  shared-state processes under fork as well as forkserver
+#     firstpass    list / list_warm / tuple first pass at 1..MAXW threads, 500 MiB
+#     convcost     time of tuple(list) for the bigdata records
+#     perf         hardware counters for the sequential scan; futex calls for the first pass
 #
 # Every run goes through memwatch.py, which reads the kernel peak memory of the
 # run (cgroup memory.peak) afterwards, so nothing samples the benchmark process.
@@ -252,6 +258,108 @@ exp_buildconfig() {
   local cfg='import sysconfig; print(sysconfig.get_config_var("CONFIG_ARGS"))'
   { echo "# GIL build"; "$PY" -I -c "$cfg"; echo "# free-threaded build"; "$PYT" -I -c "$cfg"; } > "$RESULTS/build_config.txt"
   echo "buildconfig done -> $RESULTS/build_config.txt"
+}
+
+# --- follow-ups to a review ---------------------------------------------------
+# Processes on the free-threaded build as well, so thread-vs-process ratios can
+# be read without the change of build. Standard-build fork runs interleaved as anchor.
+exp_ftprocs() {
+  local iters=(100 1000 10000) tasks=20000 big=$(( 20000 / (MAXW * 4) ))
+  local b=(--workload bigdata --size 500 --workers "$MAXW")
+  start ftprocs $(( ${#ALLW[@]} * (2 + ${#SMS[@]}) + 7 + ${#iters[@]} * 3 ))
+  for r in $(seq "$REPEATS"); do
+    for w in "${ALLW[@]}"; do
+      run "$PYT" --workload primes --mode threads --workers "$w"
+      run "$PY"  --workload primes --mode processes --workers "$w" --start-method fork
+      for sm in "${SMS[@]}"; do
+        run "$PYT" --workload primes --mode processes --workers "$w" --start-method "$sm"
+      done
+    done
+    run "$PYT" "${b[@]}" --mode threads --variant tuple
+    run "$PYT" "${b[@]}" --mode threads --variant list
+    run "$PY"  "${b[@]}" --mode processes --variant init --start-method fork
+    run "$PYT" "${b[@]}" --mode processes --variant init --start-method fork
+    run "$PY"  "${b[@]}" --mode processes --variant arg --start-method fork
+    run "$PYT" "${b[@]}" --mode processes --variant arg --start-method fork
+    run "$PYT" "${b[@]}" --mode processes --variant arg --start-method forkserver
+    for it in "${iters[@]}"; do
+      local common=(--workload tiny --variant reuse --chunksize "$big" --tasks "$tasks" --size "$it" --workers "$MAXW")
+      run "$PYT" "${common[@]}" --mode threads
+      run "$PY"  "${common[@]}" --mode processes --start-method fork
+      run "$PYT" "${common[@]}" --mode processes --start-method fork
+    done
+  done
+}
+
+# Table 3 with processes under fork too (the paper's first run used forkserver only).
+exp_shared_fork() {
+  local vs=(global_lock sharded local_merge) size=2000000
+  start shared_fork $(( ${#vs[@]} * 4 ))
+  for r in $(seq "$REPEATS"); do
+    for v in "${vs[@]}"; do
+      run "$PYT" --workload shared --mode threads   --variant "$v" --workers "$MAXW" --size "$size"
+      run "$PY"  --workload shared --mode processes --variant "$v" --workers "$MAXW" --size "$size" --start-method forkserver
+      run "$PY"  --workload shared --mode processes --variant "$v" --workers "$MAXW" --size "$size" --start-method fork
+      run "$PYT" --workload shared --mode processes --variant "$v" --workers "$MAXW" --size "$size" --start-method fork
+    done
+  done
+}
+
+# First pass against thread count; list_warm is the list after one untimed scan
+# by a single worker thread, to test whether the first-pass cost is per element.
+exp_firstpass() {
+  local vs=(list list_warm tuple)
+  start firstpass $(( ${#ALLW[@]} * ${#vs[@]} ))
+  for r in $(seq "$REPEATS"); do
+    for w in "${ALLW[@]}"; do
+      for v in "${vs[@]}"; do
+        run "$PYT" --workload bigdata --mode threads --variant "$v" --workers "$w" --size 500
+      done
+    done
+  done
+}
+
+# One-off cost of the tuple advice: tuple(list) for the bigdata records.
+exp_convcost() {
+  local out=$RESULTS/convcost.csv
+  echo "build,size_mib,records,median_s,min_s,max_s" > "$out"
+  for r in 1 2 3; do
+    "$PY"  convcost.py | tail -n +2 >> "$out"
+    "$PYT" convcost.py | tail -n +2 >> "$out"
+  done
+  echo "convcost done -> $out"
+}
+
+# Hardware counters (needs perf and sudo; skipped otherwise).
+#  scan:  sequential bigdata 500 MiB with 1 and 21 passes; the difference is 20 passes
+#         of the scan alone, without building the data.
+#  futex: futex system calls in a 1-pass, MAXW-thread run of list / list_warm / tuple.
+exp_perf() {
+  local out=$RESULTS/perf.txt
+  if ! command -v perf >/dev/null || ! sudo -n true 2>/dev/null; then
+    echo "perf: perf or passwordless sudo missing, skipped" | tee "$out"; return
+  fi
+  : > "$out"
+  local ev=cycles,instructions,cache-references,cache-misses,LLC-load-misses,dTLB-load-misses
+  for r in 1 2 3; do
+    for py in "$PY" "$PYT"; do
+      for p in 1 21; do
+        echo "# scan $(basename "$py") passes=$p round=$r" >> "$out"
+        sudo perf stat -x, -e "$ev" -o "$out.tmp" -- "$py" -I bench.py --workload bigdata --mode sequential \
+          --size 500 --passes "$p" > /dev/null
+        grep -v '^#' "$out.tmp" | grep -v '^$' >> "$out"
+      done
+    done
+    for v in list list_warm tuple; do
+      echo "# futex $v w=$MAXW round=$r" >> "$out"
+      sudo perf stat -x, -e syscalls:sys_enter_futex -o "$out.tmp" -- "$PYT" -I bench.py --workload bigdata \
+        --mode threads --variant "$v" --workers "$MAXW" --size 500 --passes 1 > /dev/null
+      grep -v '^#' "$out.tmp" | grep -v '^$' >> "$out"
+    done
+    echo "perf round $r done"
+  done
+  rm -f "$out.tmp"
+  echo "perf done -> $out"
 }
 
 for e in "${EXPS[@]}"; do "exp_$e"; done

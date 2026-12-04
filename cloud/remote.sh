@@ -3,13 +3,13 @@
 #
 #   cloud/remote.sh <ip> push      copy this repo, with its tracked results, to the server
 #   cloud/remote.sh <ip> setup     one-time server setup (cloud/setup.sh)
-#   cloud/remote.sh <ip> start     start ./reproduce.sh aws in tmux; survives SSH drops
+#   cloud/remote.sh <ip> start     start ./reproduce.sh $LABEL (default aws) in tmux; survives SSH drops
 #   cloud/remote.sh <ip> status    last lines of the run log
-#   cloud/remote.sh <ip> fetch     copy results/aws back into results/aws
+#   cloud/remote.sh <ip> fetch     copy results/$LABEL back into results/$LABEL
 #   cloud/remote.sh <ip> ssh       open a shell on the server
 #
 # Knobs: SSH_USER=ubuntu, SSH_KEY=~/.ssh/<key>.pem (else your ssh-agent/config),
-#        VERSIONS, REPEATS, MAXW (passed to reproduce.sh on start)
+#        LABEL=aws (results/<LABEL>), VERSIONS, EXPS, REPEATS, MAXW (passed to reproduce.sh on start)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -19,6 +19,7 @@ HOST=${SSH_USER:-ubuntu}@$IP
 SSH_OPTS=(-o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30)
 [ -n "${SSH_KEY:-}" ] && SSH_OPTS+=(-i "$SSH_KEY")
 DIR=freethreaded-vs-multiprocessing
+LABEL=${LABEL:-aws}
 
 case $CMD in
   push)
@@ -32,16 +33,17 @@ case $CMD in
 export PATH=\$HOME/.local/bin:\$PATH VERSIONS="${VERSIONS:-3.14 3.15}"
 ${REPEATS:+export REPEATS=$REPEATS}
 ${MAXW:+export MAXW=$MAXW}
-cd \$HOME/$DIR && ./reproduce.sh aws
+${EXPS:+export EXPS="$EXPS"}
+cd \$HOME/$DIR && ./reproduce.sh $LABEL
 echo "reproduce.sh exited with status \$?"
 exec bash
 RUN
     ;;
   status)
-    ssh "${SSH_OPTS[@]}" "$HOST" "tail -n 15 $DIR/results/aws/run.log 2>/dev/null; tmux capture-pane -p -t bench 2>/dev/null | grep -v '^$' | tail -n 3" ;;
+    ssh "${SSH_OPTS[@]}" "$HOST" "tail -n 15 $DIR/results/$LABEL/run.log 2>/dev/null; tmux capture-pane -p -t bench 2>/dev/null | grep -v '^$' | tail -n 3" ;;
   fetch)
-    mkdir -p results/aws
-    rsync -az -e "ssh ${SSH_OPTS[*]}" "$HOST:$DIR/results/aws/" results/aws/ && echo "-> results/aws" ;;
+    mkdir -p "results/$LABEL"
+    rsync -az -e "ssh ${SSH_OPTS[*]}" "$HOST:$DIR/results/$LABEL/" "results/$LABEL/" && echo "-> results/$LABEL" ;;
   ssh)
     exec ssh "${SSH_OPTS[@]}" "$HOST" ;;
   *)
