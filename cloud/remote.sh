@@ -33,7 +33,7 @@ case $CMD in
 export PATH=\$HOME/.local/bin:\$PATH VERSIONS="${VERSIONS:-3.14 3.15}"
 ${REPEATS:+export REPEATS=$REPEATS}
 ${MAXW:+export MAXW=$MAXW}
-${EXPS:+export EXPS="$EXPS"}
+export EXPS="${EXPS:-}"
 cd \$HOME/$DIR && ./reproduce.sh $LABEL
 echo "reproduce.sh exited with status \$?"
 exec bash

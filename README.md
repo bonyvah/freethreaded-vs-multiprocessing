@@ -33,6 +33,8 @@ The paper's numbers come from `results/aws/py3.14.8/`: a full run on an AWS
 `c7i.metal-24xl` bare-metal instance (Intel Xeon Platinum 8488C, 48 cores / 96
 hardware threads, no hypervisor or other tenants), Python 3.14.8, at most 16 workers.
 `results/aws/machine.txt` describes the machine and records the commit that ran.
+`results/aws2/` is a shorter follow-up run on the same instance type, made after an
+informal review (machine and commit in `results/aws2/machine.txt`).
 `results/aws/py3.15.0/` is the same run on Python 3.15.0; the paper quotes it only
 as a check (Sections 1, 5.2 and 7).
 
@@ -111,6 +113,7 @@ Paths are in `results/aws/py3.14.8/` unless they start with `results/`.
 | Rejecting sampled memory | `mem_validation.txt` | `./run_all.sh memcheck` |
 | Build flags | `build_config.txt` | `./run_all.sh buildconfig` |
 | Python 3.15.0 check | `results/aws/py3.15.0/` | `python3 paper_numbers.py results/aws/py3.15.0` |
+| Follow-ups: processes on the free-threaded build, Table 3 under fork, first pass vs threads, `tuple()` cost, perf counters | `results/aws2/py3.14.8/` (`ftprocs.csv`, `shared_fork.csv`, `firstpass.csv`, `convcost.csv`, `perf.txt`) | `EXPS="ftprocs shared_fork firstpass convcost perf" VERSIONS=3.14.8 ./reproduce.sh aws2` |
 
 The benchmark rows come from `./reproduce.sh aws` (see `cloud/README.md`), which
 runs the same `run_all.sh` experiments into `results/aws/`.

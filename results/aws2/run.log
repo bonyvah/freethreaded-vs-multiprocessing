@@ -1,0 +1,374 @@
+Downloading cpython-3.14.8+freethreaded-linux-x86_64-gnu (download) (34.8MiB)
+Downloading cpython-3.14.8-linux-x86_64-gnu (download) (34.6MiB)
+ Downloaded cpython-3.14.8-linux-x86_64-gnu (download)
+ Downloaded cpython-3.14.8+freethreaded-linux-x86_64-gnu (download)
+Installed 2 versions in 797ms
+ + cpython-3.14.8+freethreaded-linux-x86_64-gnu (python3.14t)
+ + cpython-3.14.8-linux-x86_64-gnu
+GIL build:           /home/ubuntu/.local/share/uv/python/cpython-3.14.8-linux-x86_64-gnu/bin/python3.14
+Free-threaded build: /home/ubuntu/.local/share/uv/python/cpython-3.14.8+freethreaded-linux-x86_64-gnu/bin/python3.14t
+== ftprocs: 205 runs -> results/aws2/py3.14.8/ftprocs.csv
+[1/205] python3.14t --workload primes --mode threads --workers 1 6.2107s  29.7MB
+[2/205] python3.14 --workload primes --mode processes --workers 1 --start-method fork 5.6938s  17.8MB
+[3/205] python3.14t --workload primes --mode processes --workers 1 --start-method fork 6.2486s  23.7MB
+[4/205] python3.14t --workload primes --mode processes --workers 1 --start-method spawn 6.2889s  41.8MB
+[5/205] python3.14t --workload primes --mode processes --workers 1 --start-method forkserver 6.2750s  47.7MB
+[6/205] python3.14t --workload primes --mode threads --workers 2 3.1470s  16.2MB
+[7/205] python3.14 --workload primes --mode processes --workers 2 --start-method fork 2.8749s  17.7MB
+[8/205] python3.14t --workload primes --mode processes --workers 2 --start-method fork 3.1544s  22.0MB
+[9/205] python3.14t --workload primes --mode processes --workers 2 --start-method spawn 3.2158s  57.0MB
+[10/205] python3.14t --workload primes --mode processes --workers 2 --start-method forkserver 3.2007s  51.0MB
+[11/205] python3.14t --workload primes --mode threads --workers 4 1.6063s  17.0MB
+[12/205] python3.14 --workload primes --mode processes --workers 4 --start-method fork 1.4709s  21.7MB
+[13/205] python3.14t --workload primes --mode processes --workers 4 --start-method fork 1.6141s  25.7MB
+[14/205] python3.14t --workload primes --mode processes --workers 4 --start-method spawn 1.6779s  87.2MB
+[15/205] python3.14t --workload primes --mode processes --workers 4 --start-method forkserver 1.6638s  60.6MB
+[16/205] python3.14t --workload primes --mode threads --workers 8 0.8344s  18.2MB
+[17/205] python3.14 --workload primes --mode processes --workers 8 --start-method fork 0.7748s  30.2MB
+[18/205] python3.14t --workload primes --mode processes --workers 8 --start-method fork 0.8435s  32.7MB
+[19/205] python3.14t --workload primes --mode processes --workers 8 --start-method spawn 0.9066s  149.0MB
+[20/205] python3.14t --workload primes --mode processes --workers 8 --start-method forkserver 0.8972s  80.4MB
+[21/205] python3.14t --workload primes --mode threads --workers 16 0.4490s  21.3MB
+[22/205] python3.14 --workload primes --mode processes --workers 16 --start-method fork 0.4383s  47.5MB
+[23/205] python3.14t --workload primes --mode processes --workers 16 --start-method fork 0.4577s  48.0MB
+[24/205] python3.14t --workload primes --mode processes --workers 16 --start-method spawn 0.5259s  270.9MB
+[25/205] python3.14t --workload primes --mode processes --workers 16 --start-method forkserver 0.5118s  120.0MB
+[26/205] python3.14t --workload bigdata --size 500 --workers 16 --mode threads --variant tuple 0.0376s  661.4MB
+[27/205] python3.14t --workload bigdata --size 500 --workers 16 --mode threads --variant list 2.5496s  648.9MB
+[28/205] python3.14 --workload bigdata --size 500 --workers 16 --mode processes --variant init --start-method fork 0.1401s  1500.5MB
+[29/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant init --start-method fork 0.1662s  1815.5MB
+[30/205] python3.14 --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method fork 1.5310s  1089.0MB
+[31/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method fork 1.9389s  1338.1MB
+[32/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method forkserver 1.7362s  1066.3MB
+[33/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode threads 0.0080s  23.0MB
+[34/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode processes --start-method fork 0.0220s  51.4MB
+[35/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode processes --start-method fork 0.0251s  57.2MB
+[36/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode threads 0.0260s  22.4MB
+[37/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode processes --start-method fork 0.0364s  51.2MB
+[38/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode processes --start-method fork 0.0393s  57.2MB
+[39/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode threads 0.1972s  22.0MB
+[40/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode processes --start-method fork 0.1980s  51.2MB
+[41/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode processes --start-method fork 0.2097s  57.2MB
+[42/205] python3.14t --workload primes --mode threads --workers 1 6.2116s  16.2MB
+[43/205] python3.14 --workload primes --mode processes --workers 1 --start-method fork 5.6652s  15.2MB
+[44/205] python3.14t --workload primes --mode processes --workers 1 --start-method fork 6.2189s  20.2MB
+[45/205] python3.14t --workload primes --mode processes --workers 1 --start-method spawn 6.2845s  41.8MB
+[46/205] python3.14t --workload primes --mode processes --workers 1 --start-method forkserver 6.2690s  46.3MB
+[47/205] python3.14t --workload primes --mode threads --workers 2 3.1453s  16.2MB
+[48/205] python3.14 --workload primes --mode processes --workers 2 --start-method fork 2.8768s  17.5MB
+[49/205] python3.14t --workload primes --mode processes --workers 2 --start-method fork 3.1589s  21.7MB
+[50/205] python3.14t --workload primes --mode processes --workers 2 --start-method spawn 3.2198s  56.7MB
+[51/205] python3.14t --workload primes --mode processes --workers 2 --start-method forkserver 3.2078s  51.2MB
+[52/205] python3.14t --workload primes --mode threads --workers 4 1.6282s  16.5MB
+[53/205] python3.14 --workload primes --mode processes --workers 4 --start-method fork 1.4713s  22.0MB
+[54/205] python3.14t --workload primes --mode processes --workers 4 --start-method fork 1.6148s  26.0MB
+[55/205] python3.14t --workload primes --mode processes --workers 4 --start-method spawn 1.6815s  87.2MB
+[56/205] python3.14t --workload primes --mode processes --workers 4 --start-method forkserver 1.6643s  60.8MB
+[57/205] python3.14t --workload primes --mode threads --workers 8 0.8364s  18.0MB
+[58/205] python3.14 --workload primes --mode processes --workers 8 --start-method fork 0.7687s  30.2MB
+[59/205] python3.14t --workload primes --mode processes --workers 8 --start-method fork 0.8429s  33.0MB
+[60/205] python3.14t --workload primes --mode processes --workers 8 --start-method spawn 0.9066s  148.5MB
+[61/205] python3.14t --workload primes --mode processes --workers 8 --start-method forkserver 0.8970s  80.1MB
+[62/205] python3.14t --workload primes --mode threads --workers 16 0.4491s  21.0MB
+[63/205] python3.14 --workload primes --mode processes --workers 16 --start-method fork 0.4190s  47.7MB
+[64/205] python3.14t --workload primes --mode processes --workers 16 --start-method fork 0.4583s  47.5MB
+[65/205] python3.14t --workload primes --mode processes --workers 16 --start-method spawn 0.5270s  271.0MB
+[66/205] python3.14t --workload primes --mode processes --workers 16 --start-method forkserver 0.5127s  119.8MB
+[67/205] python3.14t --workload bigdata --size 500 --workers 16 --mode threads --variant tuple 0.0370s  661.1MB
+[68/205] python3.14t --workload bigdata --size 500 --workers 16 --mode threads --variant list 2.3465s  648.9MB
+[69/205] python3.14 --workload bigdata --size 500 --workers 16 --mode processes --variant init --start-method fork 0.1644s  1499.8MB
+[70/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant init --start-method fork 0.1682s  1705.0MB
+[71/205] python3.14 --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method fork 1.5360s  1089.8MB
+[72/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method fork 1.9407s  1338.2MB
+[73/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method forkserver 1.7362s  1066.6MB
+[74/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode threads 0.0080s  23.0MB
+[75/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode processes --start-method fork 0.0220s  51.7MB
+[76/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode processes --start-method fork 0.0250s  57.4MB
+[77/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode threads 0.0266s  22.4MB
+[78/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode processes --start-method fork 0.0363s  51.2MB
+[79/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode processes --start-method fork 0.0393s  56.9MB
+[80/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode threads 0.1972s  21.5MB
+[81/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode processes --start-method fork 0.1976s  51.4MB
+[82/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode processes --start-method fork 0.2100s  57.5MB
+[83/205] python3.14t --workload primes --mode threads --workers 1 6.2153s  15.7MB
+[84/205] python3.14 --workload primes --mode processes --workers 1 --start-method fork 5.6677s  15.5MB
+[85/205] python3.14t --workload primes --mode processes --workers 1 --start-method fork 6.2281s  19.8MB
+[86/205] python3.14t --workload primes --mode processes --workers 1 --start-method spawn 6.2867s  41.2MB
+[87/205] python3.14t --workload primes --mode processes --workers 1 --start-method forkserver 6.2781s  46.2MB
+[88/205] python3.14t --workload primes --mode threads --workers 2 3.1480s  16.2MB
+[89/205] python3.14 --workload primes --mode processes --workers 2 --start-method fork 2.8754s  17.5MB
+[90/205] python3.14t --workload primes --mode processes --workers 2 --start-method fork 3.1533s  21.7MB
+[91/205] python3.14t --workload primes --mode processes --workers 2 --start-method spawn 3.2164s  57.0MB
+[92/205] python3.14t --workload primes --mode processes --workers 2 --start-method forkserver 3.2163s  51.1MB
+[93/205] python3.14t --workload primes --mode threads --workers 4 1.6090s  16.7MB
+[94/205] python3.14 --workload primes --mode processes --workers 4 --start-method fork 1.4719s  21.5MB
+[95/205] python3.14t --workload primes --mode processes --workers 4 --start-method fork 1.6145s  26.2MB
+[96/205] python3.14t --workload primes --mode processes --workers 4 --start-method spawn 1.6785s  87.5MB
+[97/205] python3.14t --workload primes --mode processes --workers 4 --start-method forkserver 1.6639s  61.3MB
+[98/205] python3.14t --workload primes --mode threads --workers 8 0.8355s  18.4MB
+[99/205] python3.14 --workload primes --mode processes --workers 8 --start-method fork 0.7694s  30.5MB
+[100/205] python3.14t --workload primes --mode processes --workers 8 --start-method fork 0.8435s  33.0MB
+[101/205] python3.14t --workload primes --mode processes --workers 8 --start-method spawn 0.9060s  148.5MB
+[102/205] python3.14t --workload primes --mode processes --workers 8 --start-method forkserver 0.8957s  80.1MB
+[103/205] python3.14t --workload primes --mode threads --workers 16 0.4480s  21.1MB
+[104/205] python3.14 --workload primes --mode processes --workers 16 --start-method fork 0.4184s  47.5MB
+[105/205] python3.14t --workload primes --mode processes --workers 16 --start-method fork 0.4575s  47.5MB
+[106/205] python3.14t --workload primes --mode processes --workers 16 --start-method spawn 0.5308s  271.0MB
+[107/205] python3.14t --workload primes --mode processes --workers 16 --start-method forkserver 0.5133s  119.7MB
+[108/205] python3.14t --workload bigdata --size 500 --workers 16 --mode threads --variant tuple 0.0369s  661.2MB
+[109/205] python3.14t --workload bigdata --size 500 --workers 16 --mode threads --variant list 2.1331s  649.9MB
+[110/205] python3.14 --workload bigdata --size 500 --workers 16 --mode processes --variant init --start-method fork 0.1682s  1440.2MB
+[111/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant init --start-method fork 0.1885s  1740.8MB
+[112/205] python3.14 --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method fork 1.5748s  1105.4MB
+[113/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method fork 1.9441s  1337.2MB
+[114/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method forkserver 1.7634s  1066.3MB
+[115/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode threads 0.0080s  23.2MB
+[116/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode processes --start-method fork 0.0220s  51.4MB
+[117/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode processes --start-method fork 0.0243s  57.2MB
+[118/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode threads 0.0276s  22.2MB
+[119/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode processes --start-method fork 0.0358s  51.2MB
+[120/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode processes --start-method fork 0.0404s  57.4MB
+[121/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode threads 0.1970s  22.5MB
+[122/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode processes --start-method fork 0.1977s  50.9MB
+[123/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode processes --start-method fork 0.2099s  57.5MB
+[124/205] python3.14t --workload primes --mode threads --workers 1 6.2125s  16.0MB
+[125/205] python3.14 --workload primes --mode processes --workers 1 --start-method fork 5.6707s  15.0MB
+[126/205] python3.14t --workload primes --mode processes --workers 1 --start-method fork 6.2208s  20.0MB
+[127/205] python3.14t --workload primes --mode processes --workers 1 --start-method spawn 6.2882s  41.5MB
+[128/205] python3.14t --workload primes --mode processes --workers 1 --start-method forkserver 6.2752s  46.2MB
+[129/205] python3.14t --workload primes --mode threads --workers 2 3.1484s  16.2MB
+[130/205] python3.14 --workload primes --mode processes --workers 2 --start-method fork 2.8750s  17.7MB
+[131/205] python3.14t --workload primes --mode processes --workers 2 --start-method fork 3.1654s  21.7MB
+[132/205] python3.14t --workload primes --mode processes --workers 2 --start-method spawn 3.2253s  56.7MB
+[133/205] python3.14t --workload primes --mode processes --workers 2 --start-method forkserver 3.2072s  51.1MB
+[134/205] python3.14t --workload primes --mode threads --workers 4 1.6170s  16.5MB
+[135/205] python3.14 --workload primes --mode processes --workers 4 --start-method fork 1.4696s  22.0MB
+[136/205] python3.14t --workload primes --mode processes --workers 4 --start-method fork 1.6120s  25.5MB
+[137/205] python3.14t --workload primes --mode processes --workers 4 --start-method spawn 1.6784s  87.2MB
+[138/205] python3.14t --workload primes --mode processes --workers 4 --start-method forkserver 1.6725s  61.4MB
+[139/205] python3.14t --workload primes --mode threads --workers 8 0.8352s  17.9MB
+[140/205] python3.14 --workload primes --mode processes --workers 8 --start-method fork 0.7685s  30.2MB
+[141/205] python3.14t --workload primes --mode processes --workers 8 --start-method fork 0.8425s  33.5MB
+[142/205] python3.14t --workload primes --mode processes --workers 8 --start-method spawn 0.9073s  148.5MB
+[143/205] python3.14t --workload primes --mode processes --workers 8 --start-method forkserver 0.8964s  80.3MB
+[144/205] python3.14t --workload primes --mode threads --workers 16 0.4492s  20.8MB
+[145/205] python3.14 --workload primes --mode processes --workers 16 --start-method fork 0.4180s  47.7MB
+[146/205] python3.14t --workload primes --mode processes --workers 16 --start-method fork 0.4601s  47.5MB
+[147/205] python3.14t --workload primes --mode processes --workers 16 --start-method spawn 0.5294s  271.2MB
+[148/205] python3.14t --workload primes --mode processes --workers 16 --start-method forkserver 0.5136s  119.7MB
+[149/205] python3.14t --workload bigdata --size 500 --workers 16 --mode threads --variant tuple 0.0360s  661.2MB
+[150/205] python3.14t --workload bigdata --size 500 --workers 16 --mode threads --variant list 2.5582s  649.7MB
+[151/205] python3.14 --workload bigdata --size 500 --workers 16 --mode processes --variant init --start-method fork 0.1676s  1500.7MB
+[152/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant init --start-method fork 0.1891s  1791.2MB
+[153/205] python3.14 --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method fork 1.5441s  1105.8MB
+[154/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method fork 1.9578s  1338.5MB
+[155/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method forkserver 1.7403s  1065.7MB
+[156/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode threads 0.0077s  22.7MB
+[157/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode processes --start-method fork 0.0222s  51.9MB
+[158/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode processes --start-method fork 0.0255s  57.2MB
+[159/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode threads 0.0273s  21.5MB
+[160/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode processes --start-method fork 0.0361s  51.2MB
+[161/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode processes --start-method fork 0.0395s  57.2MB
+[162/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode threads 0.1979s  21.5MB
+[163/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode processes --start-method fork 0.1979s  50.9MB
+[164/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode processes --start-method fork 0.2102s  57.4MB
+[165/205] python3.14t --workload primes --mode threads --workers 1 6.2108s  15.7MB
+[166/205] python3.14 --workload primes --mode processes --workers 1 --start-method fork 5.6666s  15.2MB
+[167/205] python3.14t --workload primes --mode processes --workers 1 --start-method fork 6.2197s  19.7MB
+[168/205] python3.14t --workload primes --mode processes --workers 1 --start-method spawn 6.2886s  41.5MB
+[169/205] python3.14t --workload primes --mode processes --workers 1 --start-method forkserver 6.2700s  46.0MB
+[170/205] python3.14t --workload primes --mode threads --workers 2 3.1467s  16.2MB
+[171/205] python3.14 --workload primes --mode processes --workers 2 --start-method fork 2.8749s  17.7MB
+[172/205] python3.14t --workload primes --mode processes --workers 2 --start-method fork 3.1533s  22.0MB
+[173/205] python3.14t --workload primes --mode processes --workers 2 --start-method spawn 3.2161s  56.7MB
+[174/205] python3.14t --workload primes --mode processes --workers 2 --start-method forkserver 3.2110s  51.2MB
+[175/205] python3.14t --workload primes --mode threads --workers 4 1.6085s  17.5MB
+[176/205] python3.14 --workload primes --mode processes --workers 4 --start-method fork 1.4716s  21.7MB
+[177/205] python3.14t --workload primes --mode processes --workers 4 --start-method fork 1.6143s  25.7MB
+[178/205] python3.14t --workload primes --mode processes --workers 4 --start-method spawn 1.6795s  87.2MB
+[179/205] python3.14t --workload primes --mode processes --workers 4 --start-method forkserver 1.6687s  61.6MB
+[180/205] python3.14t --workload primes --mode threads --workers 8 0.8351s  18.5MB
+[181/205] python3.14 --workload primes --mode processes --workers 8 --start-method fork 0.7694s  30.7MB
+[182/205] python3.14t --workload primes --mode processes --workers 8 --start-method fork 0.8439s  33.0MB
+[183/205] python3.14t --workload primes --mode processes --workers 8 --start-method spawn 0.9084s  148.7MB
+[184/205] python3.14t --workload primes --mode processes --workers 8 --start-method forkserver 0.9643s  80.8MB
+[185/205] python3.14t --workload primes --mode threads --workers 16 0.4494s  21.3MB
+[186/205] python3.14 --workload primes --mode processes --workers 16 --start-method fork 0.4189s  48.0MB
+[187/205] python3.14t --workload primes --mode processes --workers 16 --start-method fork 0.4574s  47.5MB
+[188/205] python3.14t --workload primes --mode processes --workers 16 --start-method spawn 0.5307s  271.0MB
+[189/205] python3.14t --workload primes --mode processes --workers 16 --start-method forkserver 0.5131s  119.8MB
+[190/205] python3.14t --workload bigdata --size 500 --workers 16 --mode threads --variant tuple 0.0358s  660.9MB
+[191/205] python3.14t --workload bigdata --size 500 --workers 16 --mode threads --variant list 2.2969s  651.1MB
+[192/205] python3.14 --workload bigdata --size 500 --workers 16 --mode processes --variant init --start-method fork 0.1910s  1495.5MB
+[193/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant init --start-method fork 0.1959s  1816.8MB
+[194/205] python3.14 --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method fork 1.5545s  1105.1MB
+[195/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method fork 1.9762s  1337.8MB
+[196/205] python3.14t --workload bigdata --size 500 --workers 16 --mode processes --variant arg --start-method forkserver 1.7460s  1066.3MB
+[197/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode threads 0.0076s  23.2MB
+[198/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode processes --start-method fork 0.0219s  51.2MB
+[199/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 100 --workers 16 --mode processes --start-method fork 0.0254s  57.2MB
+[200/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode threads 0.0262s  22.4MB
+[201/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode processes --start-method fork 0.0368s  51.4MB
+[202/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 1000 --workers 16 --mode processes --start-method fork 0.0395s  57.2MB
+[203/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode threads 0.1975s  21.5MB
+[204/205] python3.14 --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode processes --start-method fork 0.1969s  51.4MB
+[205/205] python3.14t --workload tiny --variant reuse --chunksize 312 --tasks 20000 --size 10000 --workers 16 --mode processes --start-method fork 0.2105s  57.5MB
+Done.
+All requested versions already installed
+GIL build:           /home/ubuntu/.local/share/uv/python/cpython-3.14.8-linux-x86_64-gnu/bin/python3.14
+Free-threaded build: /home/ubuntu/.local/share/uv/python/cpython-3.14.8+freethreaded-linux-x86_64-gnu/bin/python3.14t
+== shared_fork: 60 runs -> results/aws2/py3.14.8/shared_fork.csv
+[1/60] python3.14t --workload shared --mode threads --variant global_lock --workers 16 --size 2000000 4.4690s  24.9MB
+[2/60] python3.14 --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method forkserver 1.4379s  163.7MB
+[3/60] python3.14 --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method fork 1.3673s  49.5MB
+[4/60] python3.14t --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method fork 1.4156s  56.4MB
+[5/60] python3.14t --workload shared --mode threads --variant sharded --workers 16 --size 2000000 4.4967s  25.7MB
+[6/60] python3.14 --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method forkserver 0.3870s  162.1MB
+[7/60] python3.14 --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method fork 0.3450s  49.2MB
+[8/60] python3.14t --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method fork 0.3501s  49.5MB
+[9/60] python3.14t --workload shared --mode threads --variant local_merge --workers 16 --size 2000000 0.2854s  24.0MB
+[10/60] python3.14 --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method forkserver 0.3273s  153.4MB
+[11/60] python3.14 --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method fork 0.2799s  47.5MB
+[12/60] python3.14t --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method fork 0.2900s  48.4MB
+[13/60] python3.14t --workload shared --mode threads --variant global_lock --workers 16 --size 2000000 4.1340s  24.7MB
+[14/60] python3.14 --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method forkserver 1.3939s  162.0MB
+[15/60] python3.14 --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method fork 1.3465s  49.0MB
+[16/60] python3.14t --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method fork 1.4627s  51.7MB
+[17/60] python3.14t --workload shared --mode threads --variant sharded --workers 16 --size 2000000 4.2500s  26.2MB
+[18/60] python3.14 --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method forkserver 0.3877s  161.9MB
+[19/60] python3.14 --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method fork 0.3302s  49.3MB
+[20/60] python3.14t --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method fork 0.3460s  50.2MB
+[21/60] python3.14t --workload shared --mode threads --variant local_merge --workers 16 --size 2000000 0.2824s  24.0MB
+[22/60] python3.14 --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method forkserver 0.3293s  153.2MB
+[23/60] python3.14 --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method fork 0.2863s  47.5MB
+[24/60] python3.14t --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method fork 0.2876s  47.7MB
+[25/60] python3.14t --workload shared --mode threads --variant global_lock --workers 16 --size 2000000 4.5249s  25.8MB
+[26/60] python3.14 --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method forkserver 1.3719s  162.7MB
+[27/60] python3.14 --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method fork 1.2968s  49.5MB
+[28/60] python3.14t --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method fork 1.3853s  51.5MB
+[29/60] python3.14t --workload shared --mode threads --variant sharded --workers 16 --size 2000000 4.6486s  26.3MB
+[30/60] python3.14 --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method forkserver 0.3925s  161.6MB
+[31/60] python3.14 --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method fork 0.3306s  49.0MB
+[32/60] python3.14t --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method fork 0.3542s  50.2MB
+[33/60] python3.14t --workload shared --mode threads --variant local_merge --workers 16 --size 2000000 0.2834s  23.9MB
+[34/60] python3.14 --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method forkserver 0.3300s  153.5MB
+[35/60] python3.14 --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method fork 0.2801s  47.5MB
+[36/60] python3.14t --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method fork 0.2903s  48.0MB
+[37/60] python3.14t --workload shared --mode threads --variant global_lock --workers 16 --size 2000000 4.1010s  24.8MB
+[38/60] python3.14 --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method forkserver 1.4458s  162.0MB
+[39/60] python3.14 --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method fork 1.3722s  49.7MB
+[40/60] python3.14t --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method fork 1.3962s  51.0MB
+[41/60] python3.14t --workload shared --mode threads --variant sharded --workers 16 --size 2000000 4.3560s  26.5MB
+[42/60] python3.14 --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method forkserver 0.3914s  161.4MB
+[43/60] python3.14 --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method fork 0.3439s  48.7MB
+[44/60] python3.14t --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method fork 0.3490s  49.5MB
+[45/60] python3.14t --workload shared --mode threads --variant local_merge --workers 16 --size 2000000 0.2796s  24.0MB
+[46/60] python3.14 --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method forkserver 0.3288s  153.5MB
+[47/60] python3.14 --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method fork 0.2811s  47.7MB
+[48/60] python3.14t --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method fork 0.2873s  48.0MB
+[49/60] python3.14t --workload shared --mode threads --variant global_lock --workers 16 --size 2000000 4.4226s  25.5MB
+[50/60] python3.14 --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method forkserver 1.4524s  162.5MB
+[51/60] python3.14 --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method fork 1.3612s  49.0MB
+[52/60] python3.14t --workload shared --mode processes --variant global_lock --workers 16 --size 2000000 --start-method fork 1.4452s  52.5MB
+[53/60] python3.14t --workload shared --mode threads --variant sharded --workers 16 --size 2000000 4.5677s  26.2MB
+[54/60] python3.14 --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method forkserver 0.3884s  161.9MB
+[55/60] python3.14 --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method fork 0.3357s  49.0MB
+[56/60] python3.14t --workload shared --mode processes --variant sharded --workers 16 --size 2000000 --start-method fork 0.3439s  50.5MB
+[57/60] python3.14t --workload shared --mode threads --variant local_merge --workers 16 --size 2000000 0.2767s  24.0MB
+[58/60] python3.14 --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method forkserver 0.3320s  153.2MB
+[59/60] python3.14 --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method fork 0.2809s  48.0MB
+[60/60] python3.14t --workload shared --mode processes --variant local_merge --workers 16 --size 2000000 --start-method fork 0.2798s  48.7MB
+Done.
+All requested versions already installed
+GIL build:           /home/ubuntu/.local/share/uv/python/cpython-3.14.8-linux-x86_64-gnu/bin/python3.14
+Free-threaded build: /home/ubuntu/.local/share/uv/python/cpython-3.14.8+freethreaded-linux-x86_64-gnu/bin/python3.14t
+== firstpass: 75 runs -> results/aws2/py3.14.8/firstpass.csv
+[1/75] python3.14t --workload bigdata --mode threads --variant list --workers 1 --size 500 0.4689s  642.4MB
+[2/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 1 --size 500 0.3992s  642.3MB
+[3/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 1 --size 500 0.4480s  655.7MB
+[4/75] python3.14t --workload bigdata --mode threads --variant list --workers 2 --size 500 0.3380s  642.9MB
+[5/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 2 --size 500 0.2225s  643.0MB
+[6/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 2 --size 500 0.2352s  655.9MB
+[7/75] python3.14t --workload bigdata --mode threads --variant list --workers 4 --size 500 0.3234s  644.1MB
+[8/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 4 --size 500 0.1083s  643.6MB
+[9/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 4 --size 500 0.1144s  656.9MB
+[10/75] python3.14t --workload bigdata --mode threads --variant list --workers 8 --size 500 0.6547s  645.9MB
+[11/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 8 --size 500 0.0603s  646.1MB
+[12/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 8 --size 500 0.0675s  657.6MB
+[13/75] python3.14t --workload bigdata --mode threads --variant list --workers 16 --size 500 2.2830s  649.9MB
+[14/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 16 --size 500 0.0351s  649.0MB
+[15/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 16 --size 500 0.0372s  660.9MB
+[16/75] python3.14t --workload bigdata --mode threads --variant list --workers 1 --size 500 0.4626s  642.9MB
+[17/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 1 --size 500 0.4412s  642.3MB
+[18/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 1 --size 500 0.4485s  655.4MB
+[19/75] python3.14t --workload bigdata --mode threads --variant list --workers 2 --size 500 0.3512s  642.9MB
+[20/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 2 --size 500 0.2104s  643.1MB
+[21/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 2 --size 500 0.2298s  656.1MB
+[22/75] python3.14t --workload bigdata --mode threads --variant list --workers 4 --size 500 0.3585s  643.6MB
+[23/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 4 --size 500 0.1082s  644.8MB
+[24/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 4 --size 500 0.1174s  656.9MB
+[25/75] python3.14t --workload bigdata --mode threads --variant list --workers 8 --size 500 0.7547s  645.4MB
+[26/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 8 --size 500 0.0593s  645.6MB
+[27/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 8 --size 500 0.0639s  657.9MB
+[28/75] python3.14t --workload bigdata --mode threads --variant list --workers 16 --size 500 2.4756s  648.9MB
+[29/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 16 --size 500 0.0379s  648.6MB
+[30/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 16 --size 500 0.0367s  661.2MB
+[31/75] python3.14t --workload bigdata --mode threads --variant list --workers 1 --size 500 0.4600s  642.4MB
+[32/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 1 --size 500 0.4446s  642.3MB
+[33/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 1 --size 500 0.4449s  655.4MB
+[34/75] python3.14t --workload bigdata --mode threads --variant list --workers 2 --size 500 0.3312s  642.9MB
+[35/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 2 --size 500 0.2024s  643.4MB
+[36/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 2 --size 500 0.2218s  656.2MB
+[37/75] python3.14t --workload bigdata --mode threads --variant list --workers 4 --size 500 0.3683s  644.1MB
+[38/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 4 --size 500 0.1210s  644.1MB
+[39/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 4 --size 500 0.1144s  656.9MB
+[40/75] python3.14t --workload bigdata --mode threads --variant list --workers 8 --size 500 0.7011s  645.7MB
+[41/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 8 --size 500 0.0594s  646.1MB
+[42/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 8 --size 500 0.0655s  658.2MB
+[43/75] python3.14t --workload bigdata --mode threads --variant list --workers 16 --size 500 2.3444s  650.1MB
+[44/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 16 --size 500 0.0329s  649.2MB
+[45/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 16 --size 500 0.0365s  661.4MB
+[46/75] python3.14t --workload bigdata --mode threads --variant list --workers 1 --size 500 0.4599s  642.4MB
+[47/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 1 --size 500 0.4380s  642.3MB
+[48/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 1 --size 500 0.4446s  655.4MB
+[49/75] python3.14t --workload bigdata --mode threads --variant list --workers 2 --size 500 0.3198s  643.1MB
+[50/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 2 --size 500 0.2209s  643.1MB
+[51/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 2 --size 500 0.2310s  655.9MB
+[52/75] python3.14t --workload bigdata --mode threads --variant list --workers 4 --size 500 0.3533s  643.9MB
+[53/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 4 --size 500 0.1061s  644.0MB
+[54/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 4 --size 500 0.1166s  656.9MB
+[55/75] python3.14t --workload bigdata --mode threads --variant list --workers 8 --size 500 0.7070s  645.4MB
+[56/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 8 --size 500 0.0572s  645.9MB
+[57/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 8 --size 500 0.0656s  657.9MB
+[58/75] python3.14t --workload bigdata --mode threads --variant list --workers 16 --size 500 2.5002s  650.1MB
+[59/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 16 --size 500 0.0330s  648.3MB
+[60/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 16 --size 500 0.0360s  660.9MB
+[61/75] python3.14t --workload bigdata --mode threads --variant list --workers 1 --size 500 0.4673s  642.4MB
+[62/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 1 --size 500 0.4345s  642.3MB
+[63/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 1 --size 500 0.4404s  655.4MB
+[64/75] python3.14t --workload bigdata --mode threads --variant list --workers 2 --size 500 0.3533s  642.9MB
+[65/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 2 --size 500 0.2046s  643.3MB
+[66/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 2 --size 500 0.2407s  655.9MB
+[67/75] python3.14t --workload bigdata --mode threads --variant list --workers 4 --size 500 0.3252s  643.9MB
+[68/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 4 --size 500 0.1064s  644.4MB
+[69/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 4 --size 500 0.1216s  656.9MB
+[70/75] python3.14t --workload bigdata --mode threads --variant list --workers 8 --size 500 0.6695s  645.7MB
+[71/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 8 --size 500 0.0602s  645.9MB
+[72/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 8 --size 500 0.0674s  657.7MB
+[73/75] python3.14t --workload bigdata --mode threads --variant list --workers 16 --size 500 2.3887s  649.1MB
+[74/75] python3.14t --workload bigdata --mode threads --variant list_warm --workers 16 --size 500 0.0339s  648.5MB
+[75/75] python3.14t --workload bigdata --mode threads --variant tuple --workers 16 --size 500 0.0395s  661.6MB
+Done.
+All requested versions already installed
+GIL build:           /home/ubuntu/.local/share/uv/python/cpython-3.14.8-linux-x86_64-gnu/bin/python3.14
+Free-threaded build: /home/ubuntu/.local/share/uv/python/cpython-3.14.8+freethreaded-linux-x86_64-gnu/bin/python3.14t
+convcost done -> results/aws2/py3.14.8/convcost.csv
+Done.
+All requested versions already installed
+GIL build:           /home/ubuntu/.local/share/uv/python/cpython-3.14.8-linux-x86_64-gnu/bin/python3.14
+Free-threaded build: /home/ubuntu/.local/share/uv/python/cpython-3.14.8+freethreaded-linux-x86_64-gnu/bin/python3.14t
+perf round 1 done
+perf round 2 done
+perf round 3 done
+perf done -> results/aws2/py3.14.8/perf.txt
+Done.

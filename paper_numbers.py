@@ -295,7 +295,94 @@ def compat():
         print(f"{name}: installed {len(rs)}, compiled {sum(1 for r in rs if r['import'].get('compiled'))}")
 
 
-SECTIONS = [primes, bigdata, forkfaults, shared, tiny, single, compat]
+def followups():
+    """Follow-up run (results/aws2/py3.14.8): printed with the paper's default folder only."""
+    F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "aws2", "py3.14.8")
+    if os.path.abspath(D) != os.path.abspath(os.path.join(os.path.dirname(F), "..", "aws", "py3.14.8")) or not os.path.isdir(F):
+        return
+
+    def load(name, *fields):
+        g = defaultdict(list)
+        with open(os.path.join(F, f"{name}.csv")) as f:
+            for r in csv.DictReader(f):
+                g[tuple(r[x] for x in fields)].append(r)
+        return g
+
+    k5 = ("workload", "build", "mode", "variant", "start_method", "workers", "size")
+    g = load("ftprocs", *k5)
+    head("Follow-up: processes on the free-threaded build (aws2/ftprocs)")
+    print("GIL off in every free-threaded row:", all(r["gil_enabled"] == "False" for k, v in g.items() if k[1] == "free-threaded" for r in v))
+    for w in ("1", "2", "4", "8", "16"):
+        ft = med(g[("primes", "free-threaded", "threads", "-", "", w, "3000000")])
+        gf = med(g[("primes", "gil", "processes", "-", "fork", w, "3000000")])
+        fp = [med(g[("primes", "free-threaded", "processes", "-", sm, w, "3000000")]) for sm in ("fork", "forkserver", "spawn")]
+        print(f"primes w={w}: FT threads {ft:.3f}, GIL fork {gf:.3f}, FT fork/forkserver/spawn {fp[0]:.3f}/{fp[1]:.3f}/{fp[2]:.3f};"
+              f" FT threads faster than FT fork by {(fp[0] / ft - 1) * 100:.1f}%")
+    big = {}
+    for name, k in (("FT tuple", ("free-threaded", "threads", "tuple", "")), ("FT list", ("free-threaded", "threads", "list", "")),
+                    ("GIL fork init", ("gil", "processes", "init", "fork")), ("FT fork init", ("free-threaded", "processes", "init", "fork")),
+                    ("GIL fork arg", ("gil", "processes", "arg", "fork")), ("FT fork arg", ("free-threaded", "processes", "arg", "fork")),
+                    ("FT forkserver arg", ("free-threaded", "processes", "arg", "forkserver"))):
+        rs = g[("bigdata", *k, "16", "500")]
+        big[name] = (med(rs), passes(rs))
+        pp = big[name][1]
+        print(f"{name:<18} {med(rs):.3f} s  passes {pp[0]:.3f}/{pp[1]:.3f}/{pp[2]:.3f}  {med(rs, 'peak_mem_mb'):.0f} MiB")
+    print(f"FT tuple vs FT fork init: {big['FT fork init'][0] / big['FT tuple'][0]:.1f}x total, "
+          f"{big['FT fork init'][1][2] / big['FT tuple'][1][2]:.1f}x warm pass")
+    for it in ("100", "1000", "10000"):
+        a = [med(g[("tiny", b, mo, "reuse", sm, "16", it)]) for b, mo, sm in
+             (("free-threaded", "threads", ""), ("gil", "processes", "fork"), ("free-threaded", "processes", "fork"))]
+        print(f"tiny {it} iters: FT threads {a[0]:.4f}, GIL fork {a[1]:.4f}, FT fork {a[2]:.4f}; FT fork / FT threads {a[2] / a[0]:.2f}x")
+
+    head("Follow-up: shared state at 16 workers, processes under fork too (aws2/shared_fork)")
+    g = load("shared_fork", "build", "mode", "variant", "start_method", "workers")
+    for v in ("global_lock", "sharded", "local_merge"):
+        out = []
+        for lab, k in (("FT threads", ("free-threaded", "threads", v, "")), ("GIL forkserver", ("gil", "processes", v, "forkserver")),
+                       ("GIL fork", ("gil", "processes", v, "fork")), ("FT fork", ("free-threaded", "processes", v, "fork"))):
+            rs = g[(*k, "16")]
+            out.append(f"{lab} {med(rs):.3f} [{rng(rs)}] {med(rs, 'peak_mem_mb'):.0f} MiB")
+        print(f"{v}: " + " | ".join(out))
+
+    head("Follow-up: first pass vs threads, 500 MiB, free-threaded (aws2/firstpass; pass 1 / pass 3)")
+    g = load("firstpass", "variant", "workers")
+    for w in ("1", "2", "4", "8", "16"):
+        print(f"w={w:<3}" + "  ".join(f"{v} {passes(g[(v, w)])[0]:.3f}/{passes(g[(v, w)])[2]:.3f}" for v in ("list", "list_warm", "tuple")))
+
+    head("Follow-up: tuple(list) conversion, median of 3 rounds (aws2/convcost)")
+    c = defaultdict(list)
+    with open(os.path.join(F, "convcost.csv")) as f:
+        for r in csv.DictReader(f):
+            c[(r["build"], r["size_mib"])].append(float(r["median_s"]))
+    for k in sorted(c):
+        print(f"{k[0]} {k[1]} MiB: {st.median(c[k]) * 1000:.1f} ms")
+
+    head("Follow-up: perf counters (aws2/perf.txt)")
+    scan = defaultdict(lambda: defaultdict(list))
+    fut = defaultdict(list)
+    for blk in open(os.path.join(F, "perf.txt")).read().split("# ")[1:]:
+        lines = blk.strip().split("\n")
+        h = lines[0].split()
+        vals = {l.split(",")[2]: l.split(",")[0] for l in lines[1:] if l.count(",") > 3}
+        if h[0] == "scan":
+            for e, v in vals.items():
+                if v[:1].isdigit():
+                    scan[(h[1], h[2])][e].append(int(v))
+        else:
+            fut[h[1]].append(int(vals["syscalls:sys_enter_futex"]))
+    per = {}
+    for py in ("python3.14", "python3.14t"):
+        per[py] = {e: (st.median(scan[(py, "passes=21")][e]) - st.median(scan[(py, "passes=1")][e])) / 20
+                   for e in scan[(py, "passes=1")]}
+        print(f"{py} per scan pass: " + ", ".join(f"{e} {v / 1e6:.2f}M" for e, v in per[py].items()))
+    a, b = per["python3.14"], per["python3.14t"]
+    print(f"FT/GIL per pass: cycles {b['cycles'] / a['cycles']:.2f}x, instructions {b['instructions'] / a['instructions']:.2f}x, "
+          f"IPC {a['instructions'] / a['cycles']:.2f} vs {b['instructions'] / b['cycles']:.2f}, "
+          f"LLC-load-misses {b['LLC-load-misses'] / a['LLC-load-misses']:.1f}x")
+    print("futex calls, 1 pass, 16 threads (median): " + ", ".join(f"{k} {st.median(v):.0f}" for k, v in fut.items()))
+
+
+SECTIONS = [primes, bigdata, forkfaults, shared, tiny, single, compat, followups]
 
 if __name__ == "__main__":
     print(f"# {D}")

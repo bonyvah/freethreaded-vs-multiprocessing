@@ -1,0 +1,102 @@
+# scan python3.14 passes=1 round=1
+9368424875,,cycles,2465089665,100.00,,
+16414974379,,instructions,2465089665,100.00,,
+286235719,,cache-references,2465089665,100.00,,
+192789816,,cache-misses,2465089665,100.00,,
+21741002,,LLC-load-misses,2465089665,100.00,,
+1305218,,dTLB-load-misses,2465089665,100.00,,
+# scan python3.14 passes=21 round=1
+14604149981,,cycles,3844047280,100.00,,
+38690449207,,instructions,3844047280,100.00,,
+464118589,,cache-references,3844047280,100.00,,
+343879355,,cache-misses,3844047280,100.00,,
+23425005,,LLC-load-misses,3844047280,100.00,,
+1989297,,dTLB-load-misses,3844047280,100.00,,
+# scan python3.14t passes=1 round=1
+6746596568,,cycles,1775379285,100.00,,
+16648521252,,instructions,1775379285,100.00,,
+157297343,,cache-references,1775379285,100.00,,
+91458686,,cache-misses,1775379285,100.00,,
+9880174,,LLC-load-misses,1775379285,100.00,,
+833155,,dTLB-load-misses,1775379285,100.00,,
+# scan python3.14t passes=21 round=1
+15829683997,,cycles,4165390824,100.00,,
+42797960205,,instructions,4165390824,100.00,,
+338950174,,cache-references,4165390824,100.00,,
+240850577,,cache-misses,4165390824,100.00,,
+23822592,,LLC-load-misses,4165390824,100.00,,
+1513667,,dTLB-load-misses,4165390824,100.00,,
+# futex list w=16 round=1
+4781585,,syscalls:sys_enter_futex,11668895217,100.00,,
+# futex list_warm w=16 round=1
+323,,syscalls:sys_enter_futex,2017627713,100.00,,
+# futex tuple w=16 round=1
+243,,syscalls:sys_enter_futex,1867959907,100.00,,
+# scan python3.14 passes=1 round=2
+9361746046,,cycles,2463309685,100.00,,
+16464162608,,instructions,2463309685,100.00,,
+286493878,,cache-references,2463309685,100.00,,
+193028620,,cache-misses,2463309685,100.00,,
+21570503,,LLC-load-misses,2463309685,100.00,,
+1303015,,dTLB-load-misses,2463309685,100.00,,
+# scan python3.14 passes=21 round=2
+15328908621,,cycles,4033489203,100.00,,
+38387550762,,instructions,4033489203,100.00,,
+464574725,,cache-references,4033489203,100.00,,
+338117934,,cache-misses,4033489203,100.00,,
+25118864,,LLC-load-misses,4033489203,100.00,,
+1978040,,dTLB-load-misses,4033489203,100.00,,
+# scan python3.14t passes=1 round=2
+6827159498,,cycles,1796534666,100.00,,
+16541224670,,instructions,1796534666,100.00,,
+157334796,,cache-references,1796534666,100.00,,
+92889274,,cache-misses,1796534666,100.00,,
+10302726,,LLC-load-misses,1796534666,100.00,,
+835250,,dTLB-load-misses,1796534666,100.00,,
+# scan python3.14t passes=21 round=2
+15848354835,,cycles,4170320757,100.00,,
+44317305618,,instructions,4170320757,100.00,,
+338784023,,cache-references,4170320757,100.00,,
+240965827,,cache-misses,4170320757,100.00,,
+23537819,,LLC-load-misses,4170320757,100.00,,
+1515174,,dTLB-load-misses,4170320757,100.00,,
+# futex list w=16 round=2
+4565930,,syscalls:sys_enter_futex,11400730873,100.00,,
+# futex list_warm w=16 round=2
+215,,syscalls:sys_enter_futex,2017383492,100.00,,
+# futex tuple w=16 round=2
+300,,syscalls:sys_enter_futex,1889430523,100.00,,
+# scan python3.14 passes=1 round=3
+9497629018,,cycles,2499085278,100.00,,
+16348345922,,instructions,2499085278,100.00,,
+286495763,,cache-references,2499085278,100.00,,
+193613416,,cache-misses,2499085278,100.00,,
+22107040,,LLC-load-misses,2499085278,100.00,,
+1302058,,dTLB-load-misses,2499085278,100.00,,
+# scan python3.14 passes=21 round=3
+15081210510,,cycles,3968277067,100.00,,
+38402348863,,instructions,3968277067,100.00,,
+464644548,,cache-references,3968277067,100.00,,
+337673926,,cache-misses,3968277067,100.00,,
+24602994,,LLC-load-misses,3968277067,100.00,,
+1942759,,dTLB-load-misses,3968277067,100.00,,
+# scan python3.14t passes=1 round=3
+6799927409,,cycles,1789402155,100.00,,
+16643989210,,instructions,1789402155,100.00,,
+157351886,,cache-references,1789402155,100.00,,
+93273827,,cache-misses,1789402155,100.00,,
+10210270,,LLC-load-misses,1789402155,100.00,,
+833948,,dTLB-load-misses,1789402155,100.00,,
+# scan python3.14t passes=21 round=3
+15441240558,,cycles,4063285971,100.00,,
+42175679867,,instructions,4063285971,100.00,,
+338558858,,cache-references,4063285971,100.00,,
+240200868,,cache-misses,4063285971,100.00,,
+23624786,,LLC-load-misses,4063285971,100.00,,
+1527033,,dTLB-load-misses,4063285971,100.00,,
+# futex list w=16 round=3
+4570707,,syscalls:sys_enter_futex,11178889982,100.00,,
+# futex list_warm w=16 round=3
+313,,syscalls:sys_enter_futex,2023743558,100.00,,
+# futex tuple w=16 round=3
+286,,syscalls:sys_enter_futex,1903621111,100.00,,
