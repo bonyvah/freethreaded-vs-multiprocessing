@@ -77,6 +77,12 @@ def primes():
         print(f"speedup at 16, {n}: {base / med(g[(*k, str(W), S)]):.1f}x")
     ft16, fork16 = med(g[(*setups["FT threads"], str(W), S)]), med(g[(*setups["fork"], str(W), S)])
     print(f"fork lead over FT at 16: {(ft16 / fork16 - 1) * 100:.0f}%")
+    print("fork lead over FT by workers:",
+          ", ".join(f"{w}: {(med(g[(*setups['FT threads'], str(w), S)]) / med(g[(*setups['fork'], str(w), S)]) - 1) * 100:.1f}%"
+                    for w in ws))
+    print("forkserver / spawn behind fork by workers (s):",
+          ", ".join(f"{w}: {med(g[(*setups['forkserver'], str(w), S)]) - med(g[(*setups['fork'], str(w), S)]):.3f}"
+                    f" / {med(g[(*setups['spawn'], str(w), S)]) - med(g[(*setups['fork'], str(w), S)]):.3f}" for w in ws))
     ft2 = med(g[(*setups["FT threads"], "2", S)])
     print("processes faster than FT at 2 workers:",
           ", ".join(f"{n} {(ft2 / med(g[(*setups[n], '2', S)]) - 1) * 100:.0f}%" for n in ("fork", "forkserver", "spawn")))
@@ -146,6 +152,14 @@ def bigdata():
         p16 = passes(g[("free-threaded", "threads", "list", "", str(W), s)])[0]
         t16 = passes(g[("free-threaded", "threads", "tuple", "", str(W), s)])[0]
         print(f"FT list pass 1 at {s} MiB: 4 workers {p4:.3f}, 16 workers {p16:.3f} (tuple 16: {t16:.3f})")
+    # one-time vs per-pass cost at 500 MiB: per pass = median pass 3, one-time = total - passes * per pass
+    n = len(res["Fork init"][2])
+    cost = {k: (res[k][0] - n * res[k][2][2], res[k][2][2]) for k in ("Fork init", "FT tuple", "FT list")}
+    for k, (once, per) in cost.items():
+        print(f"{k}: one-time {once:.3f} s, per pass {per:.3f} s")
+    (fo, fp), (to, tp), (lo, lp) = cost["Fork init"], cost["FT tuple"], cost["FT list"]
+    print(f"tuple lead over fork: 1 pass {(fo + fp) / (to + tp):.1f}x, many passes -> {fp / tp:.1f}x")
+    print(f"passes before list catches fork: {(lo - fo) / (fp - lp):.0f}")
 
     head("Table 2b: 30 repeats (median, IQR, MiB, faster than fork init)")
     g2 = group("bigdata_repeat", *KEY)
@@ -265,7 +279,23 @@ def single():
         print(f"{s} MiB: " + "  ".join(line))
 
 
-SECTIONS = [primes, bigdata, forkfaults, shared, tiny, single]
+def compat():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "compat.jsonl")
+    snap = os.path.join(os.path.dirname(path), "top-pypi-snapshot.json")
+    if not (os.path.exists(path) and os.path.exists(snap)):
+        return
+    import json
+    head("Table 5 / Section 6: compiled packages among those that installed (free-threaded build)")
+    top = {r["project"].lower() for r in json.load(open(snap))["rows"][:100]}
+    ft = [json.loads(l) for l in open(path)]
+    ft = [r for r in ft if r["build"] != "gil" and r["install"] == "ok"]
+    for name, sel in (("top 100", lambda r: r["package"].lower() in top), ("hand-picked", lambda r: r["package"].lower() not in top),
+                      ("all", lambda r: True)):
+        rs = [r for r in ft if sel(r)]
+        print(f"{name}: installed {len(rs)}, compiled {sum(1 for r in rs if r['import'].get('compiled'))}")
+
+
+SECTIONS = [primes, bigdata, forkfaults, shared, tiny, single, compat]
 
 if __name__ == "__main__":
     print(f"# {D}")
